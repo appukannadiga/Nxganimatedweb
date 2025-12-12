@@ -29,6 +29,7 @@ export default function TeamPage() {
         let DPR = window.devicePixelRatio || 1;
 
         function resize() {
+            if (!ctx) return;
             const rect = canvas.getBoundingClientRect();
             canvas.width = Math.max(1, Math.floor(rect.width * DPR));
             canvas.height = Math.max(1, Math.floor(rect.height * DPR));
@@ -58,6 +59,7 @@ export default function TeamPage() {
         }
 
         function drawGhost(ghost: any) {
+            if (!ctx) return;
             const { x, y, size, opacity, wobble } = ghost;
 
             ctx.save();
@@ -97,6 +99,7 @@ export default function TeamPage() {
         }
 
         function animate() {
+            if (!ctx) return;
             const w = canvas.width / DPR;
             const h = canvas.height / DPR;
 

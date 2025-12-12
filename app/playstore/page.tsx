@@ -16,6 +16,7 @@ export default function PlayStorePage() {
         let DPR = window.devicePixelRatio || 1;
 
         function resize() {
+            if (!ctx) return;
             const rect = canvas.getBoundingClientRect();
             canvas.width = Math.max(1, Math.floor(rect.width * DPR));
             canvas.height = Math.max(1, Math.floor(rect.height * DPR));
@@ -25,6 +26,7 @@ export default function PlayStorePage() {
         }
 
         function drawMandala(x: number, y: number, radius: number, petals: number, rotation: number) {
+            if (!ctx) return;
             ctx.save();
             ctx.translate(x, y);
             ctx.rotate(rotation);
@@ -71,6 +73,7 @@ export default function PlayStorePage() {
 
         let time = 0;
         function animate() {
+            if (!ctx) return;
             const w = canvas.width / DPR;
             const h = canvas.height / DPR;
 
