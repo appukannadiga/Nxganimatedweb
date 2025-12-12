@@ -1,0 +1,59 @@
+.electric-border {
+    position: relative;
+    border-radius: inherit;
+    isolation: isolate;
+}
+
+.eb-svg {
+    position: absolute;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+}
+
+.eb-layers {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.eb-stroke,
+.eb-glow-1,
+.eb-glow-2,
+.eb-background-glow {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+}
+
+.eb-stroke {
+    border: var(--eb-border-width, 2px) solid var(--electric-border-color, #5227FF);
+    opacity: 0.8;
+}
+
+.eb-glow-1 {
+    border: var(--eb-border-width, 2px) solid var(--electric-border-color, #5227FF);
+    opacity: 0.4;
+    filter: blur(4px);
+}
+
+.eb-glow-2 {
+    border: var(--eb-border-width, 2px) solid var(--electric-border-color, #5227FF);
+    opacity: 0.2;
+    filter: blur(8px);
+}
+
+.eb-background-glow {
+    background: radial-gradient(circle at 50% 50%,
+            var(--electric-border-color, #5227FF) 0%,
+            transparent 70%);
+    opacity: 0.05;
+}
+
+.eb-content {
+    position: relative;
+    z-index: 1;
+}
